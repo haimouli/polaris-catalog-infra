@@ -16,3 +16,17 @@ container_port = 80
 desired_count = 2
 cpu = 256
 memory = 512
+
+# Apache Polaris Configuration
+polaris_image = "apache/polaris:latest"
+polaris_port = 8181
+polaris_desired_count = 2
+polaris_cpu = 512
+polaris_memory = 1024
+
+# Apache Polaris Admin UI Configuration
+polaris_admin_image = "apache/polaris:latest"
+polaris_admin_port = 8080
+polaris_admin_desired_count = 1
+polaris_admin_cpu = 256
+polaris_admin_memory = 512

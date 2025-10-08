@@ -88,3 +88,65 @@ variable "domain_name" {
   type        = string
   default     = ""
 }
+
+# Polaris-specific variables
+variable "polaris_image" {
+  description = "Docker image for Apache Polaris"
+  type        = string
+  default     = "apache/polaris:latest"
+}
+
+variable "polaris_port" {
+  description = "Port on which Polaris listens"
+  type        = number
+  default     = 8181
+}
+
+variable "polaris_desired_count" {
+  description = "Desired number of Polaris ECS tasks"
+  type        = number
+  default     = 2
+}
+
+variable "polaris_cpu" {
+  description = "CPU units for Polaris ECS task"
+  type        = number
+  default     = 512
+}
+
+variable "polaris_memory" {
+  description = "Memory in MB for Polaris ECS task"
+  type        = number
+  default     = 1024
+}
+
+# Polaris Admin UI variables
+variable "polaris_admin_image" {
+  description = "Docker image for Apache Polaris Admin UI"
+  type        = string
+  default     = "apache/polaris:latest"
+}
+
+variable "polaris_admin_port" {
+  description = "Port on which Polaris Admin UI listens"
+  type        = number
+  default     = 8080
+}
+
+variable "polaris_admin_desired_count" {
+  description = "Desired number of Polaris Admin ECS tasks"
+  type        = number
+  default     = 1
+}
+
+variable "polaris_admin_cpu" {
+  description = "CPU units for Polaris Admin ECS task"
+  type        = number
+  default     = 256
+}
+
+variable "polaris_admin_memory" {
+  description = "Memory in MB for Polaris Admin ECS task"
+  type        = number
+  default     = 512
+}
