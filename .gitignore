@@ -1,0 +1,62 @@
+# Local .terraform directories
+**/.terraform/*
+
+# .tfstate files (local state files)
+*.tfstate
+*.tfstate.*
+
+# Crash log files
+crash.log
+crash.*.log
+
+# Exclude .tfvars files (potentially containing sensitive data)
+# *.tfvars
+*.tfvars.json
+
+# Ignore override files (often used for local development and not meant for version control)
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Terraform plan output files (if you save plans locally)
+# Example: *tfplan*
+
+# Terraform CLI configuration files
+.terraformrc
+terraform.rc
+
+# Terraform dependency lock file (commit this file to ensure consistent provider versions across environments)
+# However, if you prefer to let each environment manage its own lock file, you can ignore it:
+.terraform.lock.hcl
+
+# Ignore example files
+*.example
+*.sample
+
+# Ignore any additional sensitive files
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*_rsa
+*_rsa.pub
+*.env
+.env.*
+
+# Ignore IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Ignore OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
