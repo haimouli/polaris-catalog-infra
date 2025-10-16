@@ -1,11 +1,8 @@
+# Simplified Outputs for UI-only deployment
+
 output "vpc_id" {
   description = "ID of the VPC"
   value       = aws_vpc.main.id
-}
-
-output "private_subnet_ids" {
-  description = "IDs of the private subnets"
-  value       = aws_subnet.private[*].id
 }
 
 output "public_subnet_ids" {
@@ -23,14 +20,19 @@ output "ecs_cluster_arn" {
   value       = aws_ecs_cluster.main.arn
 }
 
-output "ecs_service_name" {
-  description = "Name of the ECS service"
-  value       = aws_ecs_service.main.name
+output "ui_service_name" {
+  description = "Name of the UI ECS service"
+  value       = aws_ecs_service.polaris_ui.name
 }
 
 output "polaris_service_name" {
   description = "Name of the Polaris ECS service"
   value       = aws_ecs_service.polaris.name
+}
+
+output "polaris_url" {
+  description = "URL to access the Polaris API"
+  value       = "http://${aws_lb.alb.dns_name}:8181"
 }
 
 output "alb_dns_name" {
@@ -44,23 +46,8 @@ output "alb_zone_id" {
 }
 
 output "application_url" {
-  description = "URL to access the application"
-  value       = var.route53_zone_id != "" ? "http://${var.subdomain_name}.${var.domain_name}" : "http://${aws_lb.alb.dns_name}"
-}
-
-output "polaris_url" {
-  description = "URL to access Polaris API"
-  value       = var.route53_zone_id != "" ? "http://${var.subdomain_name}.${var.domain_name}:8080" : "http://${aws_lb.alb.dns_name}:8080"
-}
-
-output "polaris_api_url" {
-  description = "URL to access Polaris API via path routing"
-  value       = var.route53_zone_id != "" ? "http://${var.subdomain_name}.${var.domain_name}/api" : "http://${aws_lb.alb.dns_name}/api"
-}
-
-output "route53_configured" {
-  description = "Whether Route53 custom domain is configured"
-  value       = var.route53_zone_id != "" ? true : false
+  description = "URL to access the UI application"
+  value       = "http://${aws_lb.alb.dns_name}"
 }
 
 output "security_group_ecs_id" {
@@ -73,18 +60,45 @@ output "security_group_alb_id" {
   value       = aws_security_group.alb.id
 }
 
-# Polaris Admin Outputs
-output "polaris_admin_service_name" {
-  description = "Name of the Polaris Admin ECS service"
-  value       = aws_ecs_service.polaris_admin.name
+# =============================================================================
+# S3 Bucket Outputs
+# =============================================================================
+
+output "iceberg_warehouse_bucket_name" {
+  description = "Name of the Iceberg warehouse S3 bucket"
+  value       = aws_s3_bucket.iceberg_warehouse.id
 }
 
-output "polaris_admin_url" {
-  description = "URL to access Polaris Admin UI directly"
-  value       = "http://${aws_lb.alb.dns_name}:9090"
+output "iceberg_warehouse_bucket_arn" {
+  description = "ARN of the Iceberg warehouse S3 bucket"
+  value       = aws_s3_bucket.iceberg_warehouse.arn
 }
 
-output "polaris_admin_console_url" {
-  description = "URL to access Polaris Admin via console path"
-  value       = "http://${aws_lb.alb.dns_name}/admin"
+output "staging_bucket_name" {
+  description = "Name of the staging S3 bucket"
+  value       = aws_s3_bucket.staging.id
+}
+
+output "staging_bucket_arn" {
+  description = "ARN of the staging S3 bucket"
+  value       = aws_s3_bucket.staging.arn
+}
+
+output "logs_bucket_name" {
+  description = "Name of the logs S3 bucket"
+  value       = aws_s3_bucket.logs.id
+}
+
+output "logs_bucket_arn" {
+  description = "ARN of the logs S3 bucket"
+  value       = aws_s3_bucket.logs.arn
+}
+
+output "s3_buckets_summary" {
+  description = "Summary of all S3 buckets"
+  value = {
+    warehouse = aws_s3_bucket.iceberg_warehouse.id
+    staging   = aws_s3_bucket.staging.id
+    logs      = aws_s3_bucket.logs.id
+  }
 }
